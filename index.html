@@ -1,862 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Developer Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Source+Code+Pro:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --dark-green: #0a2f1f;
-            --forest-green: #1a4d2e;
-            --accent-yellow: #ffd700;
-            --bright-yellow: #ffed4e;
-            --accent-red: #ff3838;
-            --dark-red: #c41e3a;
-            --text-light: #e8f5e9;
-            --glow-green: #00ff88;
-        }
-
-        body {
-            font-family: 'Chakra Petch', sans-serif;
-            background: var(--dark-green);
-            color: var(--text-light);
-            overflow-x: hidden;
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23ffd700"/></svg>'), auto;
-        }
-
-        /* Animated background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 56, 56, 0.05) 0%, transparent 50%),
-                linear-gradient(180deg, var(--dark-green) 0%, var(--forest-green) 100%);
-        }
-
-        .pixel-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 215, 0, 0.03) 2px, rgba(255, 215, 0, 0.03) 4px),
-                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 215, 0, 0.03) 2px, rgba(255, 215, 0, 0.03) 4px);
-            z-index: -1;
-            animation: gridScroll 20s linear infinite;
-        }
-
-        @keyframes gridScroll {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(4px, 4px); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 47, 31, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 2rem;
-            z-index: 1000;
-            border-bottom: 2px solid var(--accent-yellow);
-            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            transition: all 0.3s ease;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        nav a::before {
-            content: '▶';
-            position: absolute;
-            left: -20px;
-            opacity: 0;
-            color: var(--accent-red);
-            transition: all 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--accent-yellow);
-            transform: translateX(10px);
-        }
-
-        nav a:hover::before {
-            opacity: 1;
-            left: -25px;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            text-align: center;
-            z-index: 10;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .glitch-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 6rem;
-            font-weight: 900;
-            color: var(--accent-yellow);
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            position: relative;
-            text-shadow: 
-                3px 3px 0px var(--accent-red),
-                -2px -2px 0px var(--glow-green);
-            animation: glitchPulse 3s ease-in-out infinite;
-        }
-
-        @keyframes glitchPulse {
-            0%, 100% { 
-                text-shadow: 
-                    3px 3px 0px var(--accent-red),
-                    -2px -2px 0px var(--glow-green);
-            }
-            50% { 
-                text-shadow: 
-                    -3px -3px 0px var(--accent-red),
-                    2px 2px 0px var(--glow-green);
-            }
-        }
-
-        .subtitle {
-            font-size: 1.8rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            font-weight: 300;
-            letter-spacing: 3px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 3rem;
-            background: linear-gradient(135deg, var(--accent-red), var(--dark-red));
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: all 0.3s ease;
-            border: 2px solid var(--accent-yellow);
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255, 215, 0, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .cta-button:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.5);
-        }
-
-        /* Sections */
-        section {
-            min-height: 100vh;
-            padding: 8rem 2rem 4rem;
-            position: relative;
-        }
-
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 4rem;
-            font-weight: 900;
-            color: var(--accent-yellow);
-            text-align: center;
-            margin-bottom: 4rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            position: relative;
-            display: inline-block;
-            width: 100%;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 150px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-red), var(--accent-yellow), var(--accent-red));
-        }
-
-        /* About Section */
-        #about {
-            background: linear-gradient(180deg, transparent 0%, rgba(26, 77, 46, 0.3) 100%);
-        }
-
-        .about-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text {
-            animation: fadeInLeft 1s ease-out;
-        }
-
-        .about-text h3 {
-            font-size: 2rem;
-            color: var(--accent-yellow);
-            margin-bottom: 1.5rem;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .about-text p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            color: var(--text-light);
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill-tag {
-            padding: 0.8rem 1.5rem;
-            background: rgba(255, 215, 0, 0.1);
-            border: 2px solid var(--accent-yellow);
-            border-radius: 25px;
-            font-weight: 600;
-            color: var(--accent-yellow);
-            transition: all 0.3s ease;
-            font-family: 'Source Code Pro', monospace;
-        }
-
-        .skill-tag:hover {
-            background: var(--accent-yellow);
-            color: var(--dark-green);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
-        }
-
-        .about-visual {
-            position: relative;
-            animation: fadeInRight 1s ease-out;
-        }
-
-        .stats-box {
-            background: rgba(26, 77, 46, 0.6);
-            border: 3px solid var(--accent-yellow);
-            border-radius: 20px;
-            padding: 3rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
-        }
-
-        .stats-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .stat-item {
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: var(--accent-yellow);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .stat-value {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--accent-red);
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        /* Games Section */
-        #games {
-            background: linear-gradient(180deg, rgba(26, 77, 46, 0.3) 0%, transparent 100%);
-        }
-
-        .games-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 3rem;
-        }
-
-        .game-card {
-            background: rgba(26, 77, 46, 0.6);
-            border: 3px solid var(--accent-yellow);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            position: relative;
-            cursor: pointer;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .game-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .game-card:hover::before {
-            left: 100%;
-        }
-
-        .game-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
-            border-color: var(--accent-red);
-        }
-
-        .game-image {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, var(--forest-green), var(--dark-green));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .game-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(255, 215, 0, 0.05) 10px, rgba(255, 215, 0, 0.05) 20px),
-                repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255, 215, 0, 0.05) 10px, rgba(255, 215, 0, 0.05) 20px);
-        }
-
-        .game-content {
-            padding: 2rem;
-        }
-
-        .game-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent-yellow);
-            margin-bottom: 1rem;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .game-description {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-
-        .game-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .game-tag {
-            padding: 0.5rem 1rem;
-            background: rgba(255, 56, 56, 0.2);
-            border: 1px solid var(--accent-red);
-            border-radius: 15px;
-            font-size: 0.9rem;
-            color: var(--accent-red);
-            font-weight: 600;
-        }
-
-        .game-link {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            background: var(--accent-red);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        .game-link:hover {
-            background: var(--dark-red);
-            transform: translateX(5px);
-        }
-
-        /* Contact Section */
-        #contact {
-            background: linear-gradient(180deg, transparent 0%, rgba(26, 77, 46, 0.5) 100%);
-        }
-
-        .contact-container {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .contact-intro {
-            font-size: 1.4rem;
-            line-height: 1.8;
-            margin-bottom: 3rem;
-            color: var(--text-light);
-        }
-
-        .contact-methods {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .contact-card {
-            background: rgba(26, 77, 46, 0.6);
-            border: 3px solid var(--accent-yellow);
-            border-radius: 20px;
-            padding: 2.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .contact-card:hover::before {
-            opacity: 1;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-red);
-            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
-        }
-
-        .contact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--accent-yellow);
-        }
-
-        .contact-card h3 {
-            font-size: 1.5rem;
-            color: var(--accent-yellow);
-            margin-bottom: 0.5rem;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .contact-card p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-        }
-
-        .contact-card a {
-            color: var(--accent-red);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .contact-card a:hover {
-            color: var(--bright-yellow);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .social-link {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 215, 0, 0.1);
-            border: 2px solid var(--accent-yellow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--accent-yellow);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-link:hover {
-            background: var(--accent-yellow);
-            color: var(--dark-green);
-            transform: rotate(360deg) scale(1.2);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            background: rgba(10, 47, 31, 0.95);
-            border-top: 2px solid var(--accent-yellow);
-            font-family: 'Source Code Pro', monospace;
-        }
-
-        footer p {
-            color: var(--text-light);
-            font-size: 1rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Scroll Animation Trigger */
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .scroll-animate.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .glitch-text {
-                font-size: 4rem;
-            }
-
-            .section-title {
-                font-size: 3rem;
-            }
-
-            .about-container {
-                grid-template-columns: 1fr;
-            }
-
-            .games-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav ul {
-                gap: 1.5rem;
-            }
-
-            nav a {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .glitch-text {
-                font-size: 2.5rem;
-            }
-
-            .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gambiraopet Pratyush, Game Developer Portfolio</title>
+<meta name="claude:search" content="A Matrix-themed game developer portfolio with blue digital rain. Visitors browse a collection of games, filter them by engine, open details, and find contact links. Also a game dev showcase or personal website.">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000000;--navy:#000048;--blue:#0000ff;--white:#ffffff;--grey:#5e5e5e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--black);color:var(--white);font:15px/1.7 "IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:VT323,ui-monospace,monospace;font-weight:400;line-height:1}
+h2{font-size:2.6rem;margin-bottom:1.25rem}h3{font-size:1.9rem}
+a{color:var(--white)}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.wrap{max-width:1040px;margin:auto;padding:0 1.25rem}
+header{position:relative;min-height:78vh;display:flex;flex-direction:column;overflow:hidden;border-bottom:2px solid var(--blue)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+nav,.hero{position:relative}
+nav{display:flex;gap:1.5rem;padding-top:1.25rem;padding-bottom:1.25rem;flex-wrap:wrap}
+.hero{margin-block:auto;padding-block:2rem}
+.term{background:var(--black);border:1px solid var(--blue);padding:1.75rem;max-width:640px;box-shadow:10px 10px 0 var(--navy)}
+h1{font-size:clamp(2.8rem,9vw,4.8rem);overflow-wrap:anywhere}
+h1::after{content:"▮";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;font:inherit;color:var(--white);background:var(--black);border:1px solid var(--grey);padding:.55rem 1.1rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--white)}
+.btn.on{background:var(--blue);border-color:var(--blue)}
+section{padding-block:3.5rem}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.game{background:var(--navy);border:1px solid var(--grey);display:flex;flex-direction:column}
+.game:hover{border-color:var(--blue)}
+.cover{aspect-ratio:16/9;background:var(--black) center/cover;display:grid;place-items:center;font:4rem VT323,monospace;text-shadow:0 0 14px var(--blue),0 0 4px var(--blue)}
+.body{padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.meta{opacity:.75;font-size:.85rem}
+details summary{cursor:pointer;text-decoration:underline}
+.body .btn{margin-top:auto;text-align:center}
+.cols{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul{padding-left:1.1rem}
+footer{border-top:2px solid var(--blue);background:var(--navy)}
+.links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1::after{animation:none}}
+</style>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    <div class="pixel-grid"></div>
+<header>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <nav class="wrap"><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="wrap hero"><div class="term">
+    <h1 id="name"></h1>
+    <p id="tagline"></p>
+    <p style="margin-top:1.25rem"><a class="btn on" href="#games">Enter the game library</a></p>
+  </div></div>
+</header>
+<main class="wrap">
+  <section id="games">
+    <h2>Game library</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="about" class="cols">
+    <div><h2>About me</h2><p>I’m building games in Unity and Roblox and working towards a career as a game developer. I value teamwork and enjoy learning new technology.</p></div>
+    <div><h2>Loadout</h2><ul>
+      <li>Engines: Unity, Roblox</li>
+      <li>Languages: C#, Luau, Python, JavaScript, HTML5/CSS3</li>
+      <li>Craft: 2D and 3D environments, character models, multiplayer systems, cross-platform input</li>
+      <li>Strengths: teamwork, communication, time management, research, adaptability</li>
+    </ul></div>
+    <div><h2>Certifications</h2><ul><li>2D and 3D game development with Unity (Udemy)</li><li>Animations (Internshala)</li><li>AWS Machine Learning (Coursera)</li><li>Microsoft AI (NASSCOM)</li><li>IBM courses</li></ul></div>
+  </section>
+</main>
+<footer id="contact"><section class="wrap">
+  <h2>Follow the white rabbit</h2>
+  <p>Open to collaborations, studio roles and playtest feedback.</p>
+  <div class="links" id="links"></div>
+</section></footer>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const ME = { name:"Gambiraopet Pratyush", tagline:"Aspiring game developer from Hyderabad, building with Unity and Roblox." };
+// url: your store or play link. image: cover image path (optional).
+const GAMES = [
+ {title:"Human Blast Cannon",genre:"Multiplayer physics launcher",engine:"Roblox",desc:"Collect TNT to power up your cannon launch, fly farther to earn coins and upgrade your speed and carrying capacity.",work:"TNT collection, cannon launching, distance scoring, multiplayer systems and UI in Luau.",url:"https://www.roblox.com/games/81379867092217/Human-Blast-Canon",image:""},
+ {title:"Brainrot Sweeper",genre:"Cross-platform simulator",engine:"Roblox",desc:"Hunt down viral meme items with specialised vacuum tools and earn AURA currency.",work:"Client-server networking with Remote Events, secure server-side validation, PC and mobile touch controls.",url:"https://www.roblox.com/share?code=d9afcfe8a1242c42aabbc418ddb98542&type=ExperienceDetails&stamp=1797249414773",image:""},
+ {title:"Death Spiral",genre:"2D troll platformer",engine:"Unity",desc:"Play a red creature escaping an eerie cave full of tricky traps. Short, fun and built to rage-bait you.",work:"2D environment and character models, game logic in C#.",url:"https://jetin-sairam.itch.io/death-spiral",image:"https://img.itch.zone/aW1nLzI1NDExMTIyLmpwZw==/original/T2NnfO.jpg"}
+];
+const LINKS = [["Email","mailto:pratyush9190@gmail.com"],["GitHub","https://github.com/PratyushGambiraopet12"],["LinkedIn","https://www.linkedin.com/in/pratyush-g-b6b273227/"]];
+// ==================================
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#games">Games</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+$("name").textContent=ME.name; $("tagline").textContent=ME.tagline;
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="glitch-text"> Gambiraopet Pratyush</h1>
-            <p class="subtitle">Crafting Interactive Experiences</p>
-            <a href="#games" class="cta-button">Explore Games</a>
-        </div>
-    </section>
+function render(f){
+  $("grid").replaceChildren(...GAMES.filter(g=>f==="All"||g.engine===f).map(g=>{
+    const card=el("article","game"), cover=el("div","cover"), body=el("div","body");
+    if(g.image) cover.style.backgroundImage=`url("${g.image}")`;
+    else cover.textContent=g.title.split(" ").map(w=>w[0]).join("");
+    const more=el("details"); more.append(el("summary","","What I built"),el("p","",g.work));
+    const play=el(g.url?"a":"span","btn",g.url?"Play game":"Link coming soon");
+    if(g.url){play.href=g.url;play.target="_blank";play.rel="noopener"}
+    body.append(el("h3","",g.title),el("p","meta",`${g.genre}, ${g.engine}`),el("p","",g.desc),more);
+    if(g.url) body.append(play);
+    card.append(cover,body); return card;
+  }));
+  [...$("filters").children].forEach(b=>{const on=b.textContent===f;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+}
+["All",...new Set(GAMES.map(g=>g.engine))].forEach(f=>{const b=el("button","btn",f);b.onclick=()=>render(f);$("filters").append(b)});
+render("All");
+LINKS.forEach(([label,url])=>{const a=el(url?"a":"span","btn",label);if(url){a.href=url;a.target="_blank";a.rel="noopener"}$("links").append(a)});
 
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-container">
-            <div class="about-text scroll-animate">
-                <h3>Building Worlds, One Line at a Time</h3>
-                <p>
-                    I'm a passionate game developer with a love for creating immersive experiences 
-                    that challenge and delight players. With expertise spanning multiple game engines 
-                    and programming languages, I bring ideas to life through code and creativity.
-                </p>
-                <p>
-                    From pixel art platformers to complex 3D worlds, I thrive on pushing technical 
-                    boundaries while maintaining that special magic that makes games unforgettable. 
-                    Every project is an opportunity to experiment, innovate, and tell stories through 
-                    interactive media.
-                </p>
-                <div class="skills">
-                    <span class="skill-tag">Unity</span>
-                    <!-- <span class="skill-tag">Unreal Engine</span> -->
-                    <span class="skill-tag">C#</span>
-                    <!-- <span class="skill-tag">C++</span> -->
-                    <!-- <span class="skill-tag">Godot</span> -->
-                    <!-- <span class="skill-tag">Blender</span> -->
-                    <!-- <span class="skill-tag">Game Design</span> -->
-                    
-                </div>
-            </div>
-            <div class="about-visual scroll-animate">
-                <div class="stats-box">
-                    <div class="stat-item">
-                        <div class="stat-label">Games Shipped</div>
-                        <div class="stat-value">1</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Years Experience</div>
-                        <div class="stat-value">2+</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">Coffee Consumed</div>
-                        <div class="stat-value">∞</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="games">
-        <h2 class="section-title">Games Made</h2>
-        <div class="games-grid">
-            <div class="game-card scroll-animate">
-                <div class="game-image">🎮</div>
-                <div class="game-content">
-                    <h3 class="game-title">death Spiral</h3>
-                    <p class="game-description">
-                        A fast-paced endless runner set in a cyberpunk metropolis. Dodge obstacles, 
-                        collect power-ups, and beat your high score in this adrenaline-fueled adventure.
-                    </p>
-                    <div class="game-tags">
-                        <span class="game-tag">Unity</span>
-                        
-                        <span class="game-tag">2D</span>
-                    </div>
-                    <a href="https://jack-od.itch.io/death-spiral" class="game-link">View Project →</a>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-container">
-            <p class="contact-intro">
-                Let's collaborate on your next gaming project! Whether you're looking for a developer, 
-                have a game idea, or just want to chat about game development, I'd love to hear from you.
-            </p>
-            <div class="contact-methods">
-                <div class="contact-card scroll-animate">
-                    <div class="contact-icon">📧</div>
-                    <h3>Email</h3>
-                    <p><a href="mailto:pratyush9190@gmail.com">Gmail - pratyush9190@gmail.com</a></p>
-                </div>
-                <div class="contact-card scroll-animate">
-                    <div class="contact-icon">💼</div>
-                    <h3>LinkedIn</h3>
-                     <a href="https://www.linkedin.com/in/pratyush-g-b6b273227/" target="_blank">linkedin - Pratyush G</a>
-                </div>
-                <div class="contact-card scroll-animate">
-                    <div class="contact-icon">🐙</div>
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/PratyushGambiraopet12" target="_blank">@pratyushGambirapet12</a>
-                </div>
-            </div>
-            <!-- <div class="social-links">
-                <a href="#" class="social-link">𝕏</a>
-                <a href="#" class="social-link">▶️</a>
-                <a href="#" class="social-link">📱</a>
-                <a href="#" class="social-link">🎮</a>
-            </div> -->
-        </div>
-    </section>
-
-    <footer>
-        <p>&lt;/&gt; Crafted with passion and caffeine | © 2026 Game Developer Portfolio</p>
-    </footer>
-
-    <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.scroll-animate').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Add stagger delay to game cards
-        document.querySelectorAll('.game-card').forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
-        });
-    </script>
+const c=$("rain"),x=c.getContext("2d"),S=16,chars="アイウエオカキクケコサシスセソ0123456789<>{}";
+let drops=[];
+function size(){c.width=c.clientWidth;c.height=c.clientHeight;drops=Array.from({length:Math.ceil(c.width/S)},()=>Math.random()*c.height/S|0)}
+function draw(){
+  x.fillStyle="rgba(0,0,0,.09)";x.fillRect(0,0,c.width,c.height);x.font=S+"px monospace";
+  drops.forEach((y,i)=>{
+    x.fillStyle=Math.random()>.94?"#ffffff":"#0000ff";
+    x.fillText(chars[Math.random()*chars.length|0],i*S,y*S);
+    drops[i]=y*S>c.height&&Math.random()>.97?0:y+1;
+  });
+}
+addEventListener("resize",size);size();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(let i=0;i<40;i++)draw()}else setInterval(draw,60);
+</script>
 </body>
 </html>
